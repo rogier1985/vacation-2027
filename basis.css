@@ -1,0 +1,33 @@
+@font-face{font-family:Gelasio;src:url(gelasio.woff2);font-display:swap}
+@font-face{font-family:Gelasio;src:url(gelasio-i.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree-600.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree-700.woff2);font-weight:700;font-display:swap}
+:root{--diep:#0b3d47;--teal:#075960;--goud:#ffce88;--koraal:#df795e;--papier:#fbf9f4;--serif:Gelasio,Georgia,serif;--sans:Figtree,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--papier);color:var(--diep);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:focus-visible{outline:4px solid #e39a3c;outline-offset:3px}
+.kaart .land{fill:#f6e7c8;stroke:#fff;stroke-width:1.5}.kaart .ver{fill:#d5e3c9}
+.kaart .route{fill:none;stroke:#c2452a;stroke-width:6;stroke-linecap:round;stroke-dasharray:1}
+.kaart .route.weg{stroke:#0b3d47}
+.kaart .spoor{fill:none;stroke:#ffffffb0;stroke-width:12;stroke-linecap:round}
+.kaart .stip circle{fill:#0b3d47}.kaart .stip .ring{fill:#fff}
+.kaart text{font:700 36px var(--sans);fill:#0b3d47;paint-order:stroke;stroke:#e9f6f2;stroke-width:8px;stroke-linejoin:round}
+.kaart svg{cursor:pointer}.kaart .bootje path{fill:#fff;stroke:#0b3d47;stroke-width:3;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ons huis: vier foto's als filmpje, daarna alle vier samen */
+.huis{position:absolute;inset:0;overflow:hidden;background:#062a33;cursor:pointer}
+.huis img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;scale:1.08;transition:opacity 1.3s ease,scale 6s ease-out;animation:none!important}
+.huis img.op{opacity:1;scale:1}.huis.begin img{transition:none}
+.huis::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#062a33d9);transition:opacity .8s}
+.huis.samen::after{opacity:0}
+.huis.samen img{opacity:1;scale:1;width:calc(50% - var(--kier));height:calc(50% - var(--kier));transition:left 1.4s cubic-bezier(.6,0,.2,1),top 1.4s cubic-bezier(.6,0,.2,1),width 1.4s cubic-bezier(.6,0,.2,1),height 1.4s cubic-bezier(.6,0,.2,1)}
+.huis{--kier:4px}
+.huis.samen img:nth-of-type(2n){left:calc(50% + var(--kier))}.huis.samen img:nth-of-type(n+3){top:calc(50% + var(--kier))}
+.huis p{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;margin:0;color:#fff;font-family:var(--serif);font-size:32px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 1px 18px #062a33}
+.huis p.in{animation:huisin .9s .25s ease both}@keyframes huisin{from{opacity:0;transform:translateY(16px)}}
+.huis.samen p{inset:50% auto auto 50%;translate:-50% -50%;width:max-content;max-width:88%;padding:.5em .9em .55em;border-radius:1.2em;background:#0b3d47;color:var(--goud);text-align:center;text-shadow:none;font-size:22px;white-space:nowrap}
+.huis.samen p.in{animation:huisuit .8s .8s ease both}@keyframes huisuit{from{opacity:0}}

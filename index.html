@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samen op avontuur</title>
+<meta name="claude:search" content="Nederlandstalige aftelpagina voor de telefoon voor een familiereis naar Florida en de Caraïben in 2027. Met een grote aftelklok, elke vrijdag een nieuw berichtje, alle vijftien reisdagen met foto en weer, het cruiseschip en een fotoalbum.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b3d47">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Op avontuur">
+<link rel="apple-touch-icon" href="icoon.png">
+<link rel="icon" href="icoon.png">
+<link rel="stylesheet" href="basis.css">
+<link rel="preload" as="image" href="foto/opening.webp">
+<style>
+:root{--tab:82px;--onder:env(safe-area-inset-bottom);--boven:env(safe-area-inset-top)}
+body{font-size:19px;padding-bottom:calc(var(--tab) + var(--onder))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:40px}
+.scherm{display:none}.scherm.aan{display:block}
+.knop{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:66px;border-radius:20px;font-weight:700;font-size:21px;padding:10px 18px;background:var(--goud);color:var(--diep)}
+.knop svg{width:30px;height:30px;flex:none}
+.knop:active{transform:scale(.98)}
+
+/* vaste balk onderin */
+.tabs{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #0b3d4722;padding:6px 6px calc(6px + var(--onder));max-width:560px;margin:auto}
+.tabs button{height:70px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:15px;font-weight:700;color:#3b5d64}
+.tabs svg{width:30px;height:30px}
+.tabs [aria-current=true]{background:var(--diep);color:#fff}
+/* aftelbalk op de andere schermen */
+.nogbalk{position:sticky;z-index:10;top:0;background:var(--diep);color:#fff;padding:calc(10px + var(--boven)) 20px 10px;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:700;font-size:20px;width:100%}
+.nogbalk svg{width:26px;height:26px;color:var(--goud)}
+.in{padding:28px 20px 34px;max-width:560px;margin:auto}
+
+/* begin */
+#begin{position:relative;color:#fff;background:#0a3a44;min-height:calc(100svh - var(--tab) - var(--onder));overflow:hidden}
+#begin.aan{display:flex;flex-direction:column}
+#begin .lucht{position:absolute;inset:0 0 auto;height:62%;min-height:380px;width:100%;object-fit:cover;object-position:86% 50%;animation:drijf 24s ease-in-out infinite alternate;transform-origin:80% 60%}
+#begin::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,#06303a8c 0,#06303a1a 17%,transparent 26%,#0a3a4400 34%,#0a3a44d9 53%,#0a3a44 62%)}
+#begin>div{position:relative;z-index:2}
+@keyframes drijf{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.kop{padding:calc(18px + var(--boven)) 20px 0;text-align:center;text-shadow:0 1px 14px #052a33a0}
+.kop h1{font-size:clamp(34px,10vw,44px)}.kop em{color:#ffdca6}
+.kop p{margin:5px 0 0;font-weight:600;font-size:17px}
+.tel{margin-top:auto;padding:clamp(40px,calc(38svh - 176px),200px) 20px 16px;text-align:center}
+.tel .nog{font-size:22px;font-weight:700;color:#ffe2b8;text-shadow:0 1px 10px #052a33}
+#dagen{font-family:var(--serif);font-size:min(43vw,20svh,190px);line-height:.88;letter-spacing:-.045em;color:var(--goud);text-shadow:0 4px 30px #052a33;font-variant-numeric:lining-nums;display:block;margin-left:-.05em}
+#dagen.morgen{font-size:min(23vw,96px);line-height:1.1}
+#dagenwoord{font-family:var(--serif);font-size:38px;line-height:1.1;display:block;margin-top:2px}
+.uren{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:13px}
+.uren div{background:#ffffff1a;border-radius:16px;padding:8px 0 9px;font-size:16px;font-weight:600;color:#cfeae7}
+.uren b{display:block;font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05;color:#fff;font-variant-numeric:lining-nums tabular-nums}
+.baan{position:relative;height:30px;margin:15px 22px 0 14px}
+.baan::before,.baan i{content:"";position:absolute;left:0;top:14px;height:4px;border-radius:4px;background:#ffffff38;width:100%}
+.baan i{background:var(--goud);width:var(--p)}
+.baan svg{position:absolute;top:0;left:var(--p);width:32px;height:32px;margin-left:-14px;color:#fff}
+.baant{display:flex;justify-content:space-between;font-size:16px;font-weight:600;color:#cfeae7}
+.vandaag{font-family:var(--serif);font-size:44px;line-height:1.08;color:var(--goud);margin:10px 0 20px}
+.brief{padding:0 20px 18px}
+.brief .knop{min-height:74px}
+.brief .nieuw svg{animation:wieg 2.6s ease-in-out infinite}
+@keyframes wieg{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-9deg)}86%{transform:rotate(8deg)}93%{transform:rotate(-4deg)}}
+
+/* reis */
+.lead{margin:14px 0 0;line-height:1.55;color:#2f4f56}
+.kaart{margin:24px -20px 0;background:#8fd0cf}
+.kaart svg{display:block;width:100%}
+.cijfers{display:grid;grid-template-columns:1fr 1fr;margin:0 -20px 26px;background:var(--diep);color:#fff}
+.cijfers div{padding:15px 8px 17px;text-align:center;font-weight:600;font-size:17px;color:#cfeae7}
+.cijfers b{display:block;font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;color:var(--goud);font-variant-numeric:lining-nums}
+.lijst{margin:28px 0 0;padding:0;list-style:none}
+.lijst button{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;min-height:84px;border-top:1px solid #0b3d4726;padding:10px 0}
+.lijst .d{font-family:var(--serif);font-size:38px;line-height:.95;text-align:center;color:var(--teal);font-variant-numeric:lining-nums}
+.lijst .d small{display:block;font:700 15px var(--sans);color:#3b5d64;margin-top:4px}
+.lijst b{display:block;font-size:20px;line-height:1.2}.lijst span span{color:#3b5d64;font-size:17px}
+.lijst .g{font-weight:700;color:#8a4a12;white-space:nowrap}
+
+/* bladeren: dagen en foto's */
+.blad{--wh:88px}
+.blad .in{padding-bottom:calc(var(--wh) + 30px)}
+.beeld{position:relative;height:40svh;min-height:260px;overflow:hidden;background:#0a3a44;touch-action:pan-y}
+.beeld.hoog{height:56svh}
+.beeld img{width:100%;height:100%;object-fit:cover;display:block;animation:kom .6s ease}
+@keyframes kom{from{opacity:.2;transform:scale(1.05)}}
+.wissel{position:fixed;z-index:15;left:0;right:0;bottom:calc(var(--tab) + var(--onder));display:grid;grid-template-columns:1fr 1.5fr;gap:10px;padding:10px 16px;max-width:560px;margin:auto;background:linear-gradient(#fbf9f400,#fbf9f4 24%)}
+.wissel .knop{min-height:66px;font-size:20px}.wissel .terug{background:#e3eeec}
+.wissel .knop:disabled{opacity:.35}
+.datum{font-weight:700;color:var(--teal);margin:0 0 6px}
+.blad h1{font-size:38px}
+.weetje{font-weight:700;margin:16px 0 0;color:var(--diep)}
+.weer{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:22px;border-radius:22px;padding:18px;background:#ffe9c2;color:#4a3208}
+.weer.koel{background:#dcebf1;color:#1d4350}
+.weer svg{width:62px;height:62px}
+.weer b{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;font-variant-numeric:lining-nums;white-space:nowrap}
+.weer p{margin:4px 0 0;font-size:18px;line-height:1.35}.weer small{display:block;font-size:15px;line-height:1.35;margin-top:6px}
+.extra{margin:26px -20px 0}
+.extra img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.extra div{padding:20px;background:#0f4a3d;color:#fff}
+.extra h2{font-size:30px}.extra p{margin:8px 0 0;line-height:1.5;color:#e2efe6}
+.extra .stand{font-family:var(--serif);font-size:34px;color:var(--goud);margin:14px 0}
+.extra .opnieuw{display:block;margin:12px auto 0;min-height:48px;padding:0 20px;font-weight:600;font-size:17px;color:#cfe6d8;text-decoration:underline;text-underline-offset:4px}
+
+/* schip */
+.schipkop{background:var(--diep);color:#fff;padding:26px 20px 22px}
+.schipkop h1{color:var(--goud);font-size:46px}.schipkop p{margin:12px auto 0;line-height:1.55;color:#dcecec}
+.schipkop>*{max-width:520px;margin-inline:auto}
+.plaat{display:block;width:100%;padding:0;text-align:left;position:relative;color:#fff;max-width:560px;margin:auto}
+.plaat img{display:block;width:100%;height:auto;aspect-ratio:4/4.1;object-fit:cover}
+.plaat span{position:absolute;inset:auto 0 0;padding:80px 20px 20px;background:linear-gradient(transparent,#062a33e6)}
+.plaat b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1}
+.plaat i{display:block;font-style:normal;font-size:18px;line-height:1.4;margin-top:5px}
+.plaat.hoog img{aspect-ratio:3/4;object-position:50% 100%}.plaat.hoog span{inset:0 0 auto;padding:20px 20px 80px;background:linear-gradient(#062a33f2 30%,transparent)}
+.schip{background:var(--diep)}
+.schip .cijfers{margin:0;grid-template-columns:1fr}
+.schip .cijfers div{border-top:1px solid #ffffff24}
+
+/* foto's */
+#fotos .beeld{height:calc(100svh - var(--tab) - var(--onder) - 56px - var(--boven))}
+#fotos .onder{position:absolute;inset:auto 0 0;color:#fff;padding:110px 20px 98px;background:linear-gradient(transparent,#062a33d9 50%,#062a33)}
+#fotos .onder h1{font-size:36px}#fotos .onder p{margin:7px 0 0;font-size:19px;line-height:1.4}
+#fotos .speel{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:26px;background:#062a33d0;color:#fff;font-weight:700;font-size:17px}
+#fotos .speel svg{width:20px;height:20px}
+#fotos .wissel{background:none}
+.makers{color:#3b5d64;font-size:15px;line-height:1.5;padding:18px 20px 26px;max-width:560px;margin:auto}
+.makers summary{min-height:44px;font-weight:600;display:flex;align-items:center}
+
+/* berichtje en vergroting */
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;color:var(--diep)}
+dialog::backdrop{background:#062a33}
+#post{background:#0d5a62}
+#post.anton{background:#e8785a}#post.rogier{background:#0d5a62}#post.ro{background:#b5476a}#post.weetje{background:#2b7a55}#post.allen{background:#0a3a44}
+.postin{height:100%;display:flex;flex-direction:column;padding:calc(20px + var(--boven)) 18px calc(18px + var(--onder));max-width:560px;margin:auto;gap:14px}
+.papier{background:#fffdf7;border-radius:10px 10px 24px 24px;margin:auto 0;box-shadow:0 18px 50px #0006;overflow:auto;animation:uit .75s cubic-bezier(.2,1.1,.4,1) both}
+@keyframes uit{from{transform:translateY(46%) rotate(-3deg) scale(.86);opacity:0}}
+.papier img{display:block;width:100%;aspect-ratio:2.1/1;object-fit:cover}
+.papier div{padding:26px 24px 28px}
+.papier small{font-size:17px;font-weight:600;color:#3b5d64}
+.papier p{font-family:var(--serif);font-size:clamp(25px,7vw,29px);line-height:1.32;margin:10px 0 16px}
+.papier b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;color:#a8432a}
+.postin>*{flex:none}.postin>.papier{flex:0 1 auto;min-height:0}
+.postknop{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.postknop .knop{background:#ffffff2e;color:#fff;font-size:18px;min-height:58px}.postknop .knop:disabled{opacity:.3}
+#groot{background:#04191f;color:#fff}
+#groot .vol{height:100%;display:flex;flex-direction:column;padding-top:var(--boven)}
+#groot img{flex:1;min-height:0;width:100%;object-fit:contain}
+#groot div div{padding:12px 18px calc(18px + var(--onder))}
+@media(max-height:600px){.baan,.baant{display:none!important}.brief .knop{min-height:58px}}
+@media(max-height:700px){.kop p{display:none}.baan{margin-top:8px}}
+@media(min-width:600px){.scherm{max-width:560px;margin:auto}body{background:#d8e8e6}}
+</style>
+</head>
+<body>
+<main>
+<section class="scherm aan" id="begin" aria-label="Begin">
+ <img class="lucht" id="lucht" alt="Een groot cruiseschip op een turquoise zee bij zonsondergang">
+ <div class="kop"><h1>Samen op <em>avontuur.</em></h1><p>Voor pap en mam, met liefde</p></div>
+ <div class="tel" id="tel">
+  <div id="wachten"><span class="nog">Nog</span><b id="dagen">0</b><span id="dagenwoord">dagen</span>
+   <div class="uren"><div><b id="u">0</b><span>uur</span></div><div><b id="m">0</b><span>minuten</span></div><div><b id="s">0</b><span>seconden</span></div></div>
+   <div class="baan" id="baan"><i></i><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M30 16c0-1.3-1.7-2.2-3.600-2.200h-6.200L12.800 3H9.600l3.300 10.800H7.200L4.600 10.300H2.200L3.800 16l-1.600 5.700h2.400l2.600-3.500h5.700L9.600 29h3.200l7.400-10.800h6.200c1.900 0 3.600-.9 3.600-2.200z"/></svg></div>
+   <div class="baant"><span>Thuis</span><span>Vrijdag 23 april, Miami</span></div>
+  </div>
+  <div id="opreis" hidden><span class="nog" id="reistekst"></span><p class="vandaag" id="reistitel"></p><button class="knop" id="naarvandaag">Bekijk vandaag</button></div>
+ </div>
+ <div class="brief"><button class="knop" id="open"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="3"/><path d="M4 9l12 9 12-9"/></svg><span id="opent"></span></button></div>
+</section>
+
+<section class="scherm" id="reis" aria-label="De reis">
+ <div class="nogbalk"></div>
+ <div class="in">
+  <h1>Een reis die we nooit meer vergeten.</h1>
+  <p class="lead">Even weg van alles. Geen haast, maar tijd voor elkaar. Van de stad uit de films naar de mooiste eilanden, en dan samen op zoek naar alligators.</p>
+  <div class="kaart" id="kaart"></div>
+  <div class="cijfers"><div><b>3</b>landen</div><div><b>6</b>bestemmingen</div><div><b>7</b>nachten op zee</div><div><b>15</b>vakantiedagen</div></div>
+  <button class="knop" id="dag1">Begin bij de koffers</button>
+  <ol class="lijst" id="lijst"></ol>
+ </div>
+</section>
+
+<section class="scherm blad" id="dag" aria-label="Dag voor dag">
+ <div class="nogbalk"></div>
+ <div class="beeld" id="dagbeeld"></div>
+ <div class="in" id="dagin" aria-live="polite"></div>
+ <div class="wissel"><button class="knop terug" id="dagterug">Vorige</button><button class="knop" id="dagverder">Volgende dag</button></div>
+</section>
+
+<section class="scherm schip" id="schip" aria-label="Ons schip">
+ <div class="nogbalk"></div>
+ <div class="schipkop"><h1>Dit is ons schip!</h1><p>De Allure of the Seas. Zeven nachten lang varen we op een complete stad, met zwembaden, restaurants, shows en zelfs een park. Tik op een foto om hem groot te zien.</p></div>
+ <div class="cijfers"><div><b>360 meter</b>lang, en nog iets meer</div><div><b>7 nachten</b>slapen op zee</div><div><b>10.000 planten</b>in het park aan boord</div></div>
+ <div id="platen"></div>
+</section>
+
+<section class="scherm blad" id="fotos" aria-label="Foto's">
+ <div class="nogbalk"></div>
+ <div class="beeld" id="fotobeeld"><div id="fotovlak" style="height:100%"></div><button class="speel" id="speel"></button><div class="onder" aria-live="polite"><h1 id="fototitel"></h1><p id="fototekst"></p></div></div>
+ <div class="wissel"><button class="knop terug" id="fototerug">Vorige</button><button class="knop" id="fotoverder">Volgende foto</button></div>
+ <details class="makers"><summary>Fotografen</summary><div id="makers"></div></details>
+</section>
+</main>
+
+<nav class="tabs" aria-label="Menu">
+ <button data-tab="begin" aria-current="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L16 5l11 10M8 13v13h16V13"/></svg>Begin</button>
+ <button data-tab="reis"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29c-6-7-9-11-9-16a9 9 0 0 1 18 0c0 5-3 9-9 16z"/><circle cx="16" cy="13" r="3.2"/></svg>De reis</button>
+ <button data-tab="schip"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h24l-4 8H8zM8 18v-6h15v6M12 12V6h6v6"/></svg>Ons schip</button>
+ <button data-tab="fotos"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="20" rx="3"/><path d="M5 23l7-8 5 5 4-4 6 6"/><circle cx="21" cy="12" r="1.5"/></svg>Foto’s</button>
+</nav>
+
+<dialog id="post" aria-label="Berichtje"><div class="postin"><div class="papier" id="papier"></div><div class="postknop"><button class="knop" id="eerder">Ouder berichtje</button><button class="knop" id="later">Nieuwer berichtje</button></div><button class="knop" id="postdicht">Sluiten</button></div></dialog>
+<dialog id="groot" aria-label="Foto in het groot"><div class="vol"><img id="grootfoto" alt=""><div><button class="knop" id="grootdicht">Sluiten</button></div></div></dialog>
+
+<script src="kaart.js"></script>
+<script src="reis.js"></script>
+<script>
+{
+const SCHIP=[
+ ['alluretwo','Een stad op zee.','’s Avonds gaan alle lichten aan.','De verlichte achterkant van de Allure of the Seas'],
+ ['promenade','De Royal Promenade.','Een echte winkelstraat, met een oldtimer in het midden.','Overdekte promenade op de Allure met een rode oldtimer'],
+ ['centralpark','Central Park.','Een tuin onder de open lucht, midden op het schip.','Planten en paden in Central Park op de Allure'],
+ ['acrobaten','Acrobaten.','Een spectaculaire show in het AquaTheater.','Twee acrobaten in het AquaTheater'],
+ ['eetzaal','Mam, trek iets moois aan.','Hier gaan we een avond heel chic dineren.','De grote eetzaal van de Allure met gedekte tafels'],
+ ['boardwalk','De Boardwalk.','Achter op het schip, met uitzicht op het AquaTheater.','De Boardwalk van de Allure in de avond'],
+ ['allureone','Duizend lichtjes.','En overal om ons heen alleen maar zee.','De Allure van achteren op open zee'],
+ ['ship','Op weg naar het volgende eiland.','Elke ochtend een ander uitzicht.','De Allure of the Seas van achteren bij avondlicht']];
+const FOTO=[
+ ['oceannight','Ocean Drive in de avond.','Hier wandelen we straks zelf.','Ocean Drive in Miami Beach bij avond'],
+ ['espanola','Española Way.','Het gezelligste straatje van Miami Beach. En ons hotel staat erin!','Een gezellige straat met terrassen in Miami Beach'],
+ ['chillisland','Strand op CocoCay.','Een stoel, een parasol en verder niets.','Strand met palmbomen en blauwe parasols op CocoCay'],
+ ['cayo','Palmen bij Samaná.','Dit is Cayo Levantado, een eilandje in de baai.','Wit strand met hoge palmbomen op Cayo Levantado'],
+ ['vuurtoren','De vuurtoren van Nassau.','Hier varen we vlak langs.','Witte vuurtoren op een landtong bij Nassau'],
+ ['reiger','Een blauwe reiger.','Ook die wonen in de moerassen van Florida.','Grote blauwe reiger op een houten reling'],
+ ['villaterras','Een schommelbank voor ons.','De overdekte zithoek van onze eigen villa.','Overdekte zithoek met schommelbank in de villa'],
+ ['villawoon','Alle ruimte voor elkaar.','De woonkamer van onze villa.','Lichte woonkamer met hoog plafond in de villa'],
+ ['villaavond','Hier logeren we.','De pijl wijst ons huis aan, vlak bij de zee.','Luchtfoto van het kanaal bij avond met een pijl naar de villa'],
+ ['bbq','De barbecue gaat aan.','Op ons eigen terras aan het water. Rogier achter het vuur!','De buitenkeuken met grote barbecue op het terras van onze villa','88%'],
+ ['naplesbeach','De zon zakt in zee.','Zo eindigen de dagen in Naples.','Zonsondergang op het strand aan de Golfkust']];
+const stil=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bewaar=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},lees=k=>{try{return localStorage.getItem(k)}catch{return null}};
+el('#lucht').src=foto('opening');
+el('#kaart').innerHTML=kaart();el('#kaart').onclick=vaar;
+new IntersectionObserver(e=>e.at(-1).isIntersecting?vaar():vaarStop(),{threshold:.35}).observe(el('#kaart'));
+document.querySelectorAll('.nogbalk').forEach(b=>b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+ZON+'</svg><span class="nogt"></span>');
+
+/* aftelklok */
+let telop=!stil,vorige='';
+function tik(){
+ const k=klok();
+ el('#wachten').hidden=k.fase!=='wachten';el('#opreis').hidden=k.fase==='wachten';
+ if(k.fase==='wachten'){
+  if(!telop||!k.d){const m=!k.d;el('#dagen').textContent=m?'Morgen':k.d;el('#dagen').classList.toggle('morgen',m);el('.nog').textContent=m?'Pap, mam,':'Nog';el('#dagenwoord').textContent=m?'gaan we!':k.d===1?'dag':'dagen'}
+  el('#u').textContent=k.u;el('#m').textContent=twee(k.m);el('#s').textContent=twee(k.s);
+  el('#baan').style.setProperty('--p',(k.deel*100).toFixed(2)+'%');
+ }else{
+  el('#reistekst').textContent=k.fase==='reis'?'Het avontuur is begonnen! Dag '+k.dag:'Weer thuis';
+  el('#reistitel').textContent=k.fase==='reis'?DAGEN[k.dag].titel:'Wat een prachtige reis was dat!';
+  el('#naarvandaag').textContent=k.fase==='reis'?'Bekijk vandaag':'Bekijk de reis nog eens';
+ }
+ const t=nogTekst(k);if(t!==vorige){vorige=t;document.querySelectorAll('.nogt').forEach(e=>e.textContent=t)}
+}
+if(!klok().d)telop=false;
+if(telop){const doel=klok().d,t0=performance.now(),loop=t=>{const x=Math.min(1,(t-t0)/1500);el('#dagen').textContent=Math.round(doel*(1-(1-x)**4));if(x<1)requestAnimationFrame(loop);else{telop=false;tik()}};requestAnimationFrame(loop);setTimeout(()=>{telop=false;tik()},1900)}
+tik();setInterval(tik,1000);
+
+/* schermen */
+let speelt=null;
+function toon(id){stop();huisStop();document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));
+ const tab=id==='dag'?'reis':id;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab));scrollTo(0,0)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>toon(b.dataset.tab));
+
+/* berichtjes */
+const alles=location.hash==='#alle';
+let post=0;
+const bezorgd=()=>alles?BERICHTEN.length:BERICHTEN.filter(b=>b.d<=nlDatum()).length;
+function postknop(){const n=bezorgd(),nieuw=n>0&&lees('florida-2027-gelezen')!==BERICHTEN[n-1].d;
+ el('#opent').textContent=n===0?'Vrijdag komt het eerste berichtje':nieuw?'Een nieuw berichtje!':'Lees het berichtje';
+ el('#open').classList.toggle('nieuw',nieuw);el('#open').disabled=n===0}
+function toonPost(i){post=i;const b=BERICHTEN[i],n=bezorgd();
+ el('#post').className=b.wie;const p=el('#papier');p.style.animation='none';void p.offsetWidth;p.style.animation='';
+ p.innerHTML=(b.foto?`<img src="${foto(b.foto)}" alt="${b.alt}">`:'')+`<div><small>${datumTekst(b.d)}</small>${b.wie==='weetje'?`<p style="margin-bottom:0"><b>${b.van}</b></p><p style="margin-bottom:0">${b.t}</p>`:`<p>${b.t}</p><b>${b.van}</b>`}</div>`;
+ el('#eerder').disabled=i===0;el('#later').disabled=i>=n-1;el('#post').scrollTop=0}
+const datumTekst=d=>new Intl.DateTimeFormat('nl-NL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d+'T12:00Z')).replace(/^./,c=>c.toUpperCase());
+el('#open').onclick=()=>{const n=bezorgd();if(!n)return;toonPost(alles?0:n-1);el('#post').showModal();bewaar('florida-2027-gelezen',BERICHTEN[n-1].d);postknop()};
+el('#eerder').onclick=()=>toonPost(post-1);el('#later').onclick=()=>toonPost(post+1);el('#postdicht').onclick=()=>el('#post').close();
+postknop();setInterval(postknop,30000);addEventListener('visibilitychange',()=>{tik();postknop()});
+
+/* dagen */
+let dag=0;
+el('#lijst').innerHTML=DAGEN.map((d,i)=>`<li><button data-dag="${i}"><span class="d">${d.k}<small>${d.m==='apr'?'april':'mei'}</small></span><span><b>${d.titel}</b><span>${d.plek}</span></span><span class="g" data-graden="${i}"></span></button></li>`).join('');
+const graden=()=>document.querySelectorAll('[data-graden]').forEach(e=>e.textContent=weerVan(+e.dataset.graden).graden.replace(' tot ','-'));graden();
+document.querySelectorAll('[data-dag]').forEach(b=>b.onclick=()=>toonDag(+b.dataset.dag));
+function toonDag(i){dag=i;const d=DAGEN[i];if(!el('#dag').classList.contains('aan'))toon('dag');scrollTo(0,0);
+ huisStop();el('#dagbeeld').classList.toggle('hoog',i===11);
+ if(i===11){el('#dagbeeld').innerHTML=huisHtml();huisFilm(el('.huis'))}else el('#dagbeeld').innerHTML=`<img src="${foto(d.foto)}" alt="${d.alt}">`;
+ el('#dagin').innerHTML=`<p class="datum">${d.dag}</p><h1>${d.titel}</h1><p class="lead">${d.tekst}</p><p class="weetje">${d.weetje}</p><div id="weer">${weerkaart(i)}</div>`+(i===11?`
+  <div class="extra"><img src="${foto('villa')}" alt="${d.alt}"><div style="background:#075960"><h2>Goedemorgen!</h2><p>Een duik in het zwembad, of eerst even in de jacuzzi?</p></div></div>`:i===10?`
+  <div class="extra"><img src="${foto('alligator')}" alt="Een alligator tussen het riet"><div><h2>Pap, ziet u hem al?</h2><p>Tel mee, vanaf een veilige afstand. En nooit voeren!</p><p class="stand" data-gators></p><button class="knop" id="gezien">Eentje gespot!</button><button class="opnieuw" id="opnieuw">Opnieuw beginnen met tellen</button></div></div>
+  <div class="extra"><img src="${foto('moerasboot')}" alt="Een airboat vol mensen tussen de waterlelies"><div><h2>Met de airboat.</h2><p>Zo’n platte boot met een grote propeller achterop. We varen ermee dwars door het moeras.</p></div></div>
+  <p class="weetje" style="font-weight:600;font-size:16px;color:#3b5d64">De auto op de foto is een voorbeeld. Merk, model en kleur kunnen anders zijn.</p>`:'');
+ if(i===10){zetGators(gators);el('#gezien').onclick=()=>zetGators(gators+1);el('#opnieuw').onclick=()=>zetGators(0)}
+ el('#dagterug').disabled=i===0;el('#dagverder').textContent=i===15?'Alle dagen':'Volgende dag';
+ if(DAGEN[i+1])new Image().src=foto(DAGEN[i+1].foto);
+ haalWeer(i,()=>{graden();if(dag===i&&el('#weer'))el('#weer').innerHTML=weerkaart(i)})}
+el('#dag1').onclick=()=>toonDag(0);
+el('#dagterug').onclick=()=>dag>0&&toonDag(dag-1);
+const dagVerder=()=>dag<15?toonDag(dag+1):toon('reis');el('#dagverder').onclick=dagVerder;
+el('#naarvandaag').onclick=()=>toonDag(Math.max(0,klok().dag));
+
+/* schip */
+el('#platen').innerHTML=SCHIP.map(([f,t,z,a])=>`<button class="plaat${f==='eetzaal'?' hoog':''}" data-groot="${f}"><img src="${foto(f)}" alt="${a}" loading="lazy" width="800" height="820"><span><b>${t}</b><i>${z}</i></span></button>`).join('');
+document.querySelectorAll('[data-groot]').forEach(b=>b.onclick=()=>{el('#grootfoto').src=foto(b.dataset.groot);el('#grootfoto').alt=b.querySelector('img').alt;el('#groot').showModal()});
+el('#grootdicht').onclick=()=>el('#groot').close();
+
+/* foto's */
+let f=0;
+const START='<svg viewBox="0 0 20 20"><path fill="currentColor" d="M4 2l14 8-14 8z"/></svg>Speel af',PAUZE='<svg viewBox="0 0 20 20"><path fill="currentColor" d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>Stop';
+function toonFoto(i){f=(i+FOTO.length)%FOTO.length;const[n,t,z,a,p]=FOTO[f];el('#fotovlak').innerHTML=`<img src="${foto(n)}" alt="${a}"${p?` style="object-position:${p} 50%"`:''}>`;el('#fototitel').textContent=t;el('#fototekst').textContent=z;
+ el('#fototerug').disabled=f===0;el('#fotoverder').textContent=f===FOTO.length-1?'Weer vooraan':'Volgende foto';new Image().src=foto(FOTO[(f+1)%FOTO.length][0])}
+function stop(){clearInterval(speelt);speelt=null;el('#speel').innerHTML=START}
+el('#speel').onclick=()=>{if(speelt)return stop();el('#speel').innerHTML=PAUZE;speelt=setInterval(()=>f<FOTO.length-1?toonFoto(f+1):stop(),6500)};
+el('#fototerug').onclick=()=>{stop();toonFoto(f-1)};el('#fotoverder').onclick=()=>{stop();toonFoto(f+1)};
+document.querySelector('[data-tab=fotos]').addEventListener('click',()=>toonFoto(0));stop();
+el('#makers').innerHTML=MAKERS.map(([w,m,l,u])=>`${w}: ${m}, <a href="https://creativecommons.org/licenses/${u}/" target="_blank" rel="noopener">${l}</a>, bijgesneden, verscherpt en waar nodig bijgekleurd.`).join('<br>');
+
+/* vegen mag, hoeft niet */
+for(const[q,links,rechts]of[['#dagbeeld',dagVerder,()=>dag>0&&toonDag(dag-1)],['#fotobeeld',()=>el('#fotoverder').click(),()=>f>0&&el('#fototerug').click()]]){let x=0,y=0;const e=el(q);
+ e.addEventListener('touchstart',t=>{x=t.changedTouches[0].clientX;y=t.changedTouches[0].clientY},{passive:true});
+ e.addEventListener('touchend',t=>{const dx=t.changedTouches[0].clientX-x,dy=t.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)dx<0?links():rechts()},{passive:true})}
+}
+</script>
+</body>
+</html>
